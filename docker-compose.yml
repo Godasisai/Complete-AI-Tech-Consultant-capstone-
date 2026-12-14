@@ -1,0 +1,42 @@
+services:
+  task1-knowledge-brain:
+    build: ./task1-knowledge-brain
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    volumes:
+      - kb_data:/app/data
+
+  task3-meeting-to-scope:
+    build: ./task3-meeting-to-scope
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
+    environment:
+      - TASK1_URL=http://task1-knowledge-brain:8001
+    depends_on:
+      - task1-knowledge-brain
+    volumes:
+      - scope_data:/app/data
+
+  task2-inbox-agent:
+    build: ./task2-inbox-agent
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - TASK1_URL=http://task1-knowledge-brain:8001
+      - TASK3_URL=http://task3-meeting-to-scope:8003
+    depends_on:
+      - task1-knowledge-brain
+      - task3-meeting-to-scope
+    volumes:
+      - inbox_data:/app/data
+
+volumes:
+  kb_data:
+  inbox_data:
+  scope_data:

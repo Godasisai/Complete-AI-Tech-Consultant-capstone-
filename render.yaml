@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: ai-tech-consultant-kb
+    runtime: docker
+    plan: free
+    rootDir: task1-knowledge-brain
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: KB_API_KEY
+        generateValue: true
+
+  - type: web
+    name: ai-tech-consultant-scope
+    runtime: docker
+    plan: free
+    rootDir: task3-meeting-to-scope
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TASK1_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-kb
+          property: hostport
+      - key: KB_API_KEY
+        fromService:
+          type: web
+          name: ai-tech-consultant-kb
+          envVarKey: KB_API_KEY
+
+  - type: web
+    name: ai-tech-consultant-ui
+    runtime: docker
+    plan: free
+    rootDir: task2-inbox-agent
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TASK1_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-kb
+          property: hostport
+      - key: TASK3_URL
+        fromService:
+          type: web
+          name: ai-tech-consultant-scope
+          property: hostport
+      - key: KB_API_KEY
+        fromService:
+          type: web
+          name: ai-tech-consultant-kb
+          envVarKey: KB_API_KEY
