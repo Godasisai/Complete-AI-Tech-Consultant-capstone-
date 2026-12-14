@@ -20,7 +20,12 @@ class KBCheckResult:
 async def check_knowledge_brain(question: str, timeout_sec: float = 45.0) -> KBCheckResult:
     """Query Task 1 POST /query to check existing product capabilities."""
     raw_url = settings.task1_url.strip().rstrip("/")
-    base_url = raw_url if raw_url.startswith(("http://", "https://")) else f"http://{raw_url}"
+    if raw_url.startswith(("http://", "https://")):
+        base_url = raw_url
+    elif ".onrender.com" in raw_url:
+        base_url = f"https://{raw_url}"
+    else:
+        base_url = f"http://{raw_url}"
     headers = {"Content-Type": "application/json"}
     if settings.kb_api_key:
         headers["X-API-Key"] = settings.kb_api_key

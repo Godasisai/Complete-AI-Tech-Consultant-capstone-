@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 
 async function proxyToTask3(req: NextRequest, pathParts: string[]) {
   const rawBase = (process.env.TASK3_URL || process.env.NEXT_PUBLIC_TASK3_URL || "http://localhost:8003").trim().replace(/\/$/, "");
-  const baseUrl = /^https?:\/\//i.test(rawBase) ? rawBase : `http://${rawBase}`;
+  const baseUrl = /^https?:\/\//i.test(rawBase)
+    ? rawBase
+    : rawBase.includes(".onrender.com")
+    ? `https://${rawBase}`
+    : `http://${rawBase}`;
   const search = req.nextUrl.search || "";
   const targetUrl = `${baseUrl}/${pathParts.join("/")}${search}`;
 

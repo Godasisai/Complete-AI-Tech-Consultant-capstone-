@@ -28,7 +28,7 @@ services:
         fromService:
           type: web
           name: ai-tech-consultant-kb
-          property: hostport
+          property: host
       - key: KB_API_KEY
         fromService:
           type: web
@@ -50,12 +50,12 @@ services:
         fromService:
           type: web
           name: ai-tech-consultant-kb
-          property: hostport
+          property: host
       - key: TASK3_URL
         fromService:
           type: web
           name: ai-tech-consultant-scope
-          property: hostport
+          property: host
       - key: KB_API_KEY
         fromService:
           type: web

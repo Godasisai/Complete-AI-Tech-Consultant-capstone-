@@ -37,8 +37,9 @@ export interface KBClientResult {
 }
 
 export function getTask1BaseUrl(): string {
-  const raw = (process.env.TASK1_URL || process.env.NEXT_PUBLIC_TASK1_URL || "http://localhost:8001").trim();
-  return /^https?:\/\//i.test(raw) ? raw : `http://${raw}`;
+  const raw = (process.env.TASK1_URL || process.env.NEXT_PUBLIC_TASK1_URL || "http://localhost:8001").trim().replace(/\/$/, "");
+  if (/^https?:\/\//i.test(raw)) return raw;
+  return raw.includes(".onrender.com") ? `https://${raw}` : `http://${raw}`;
 }
 
 export async function queryKnowledgeBrain(
