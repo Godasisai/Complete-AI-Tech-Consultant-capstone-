@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import math
+import os
 import re
 import uuid
 from dataclasses import dataclass
@@ -19,6 +22,29 @@ from retrieval.chunker import ChunkRecord, serialize_image_refs
 
 COLLECTION_NAME = "kb_chunks"
 EXPERT_COLLECTION = "kb_expert_knowledge"
+
+
+class LightweightSubwordEmbedder:
+    """Low-RAM (<5MB) 384-dim word+trigram hashing embedder for 512MB free-tier cloud containers."""
+
+    dim = 384
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        out: list[list[float]] = []
+        for text in texts:
+            vec = [0.0] * self.dim
+            words = re.findall(r"[a-z0-9]+", text.lower())
+            for w in words:
+                idx = int(hashlib.md5(w.encode("utf-8")).hexdigest(), 16) % self.dim
+                vec[idx] += 2.0
+                if len(w) >= 4:
+                    for i in range(len(w) - 2):
+                        tri = w[i : i + 3]
+                        t_idx = int(hashlib.md5(tri.encode("utf-8")).hexdigest(), 16) % self.dim
+                        vec[t_idx] += 0.6
+            norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+            out.append([v / norm for v in vec])
+        return out
 
 
 @dataclass
@@ -48,9 +74,12 @@ class HybridVectorStore:
 
     def _get_embedder(self) -> Any:
         if self._embedder is None:
-            from fastembed import TextEmbedding
+            if settings.kb_lightweight_embeddings or os.environ.get("RENDER"):
+                self._embedder = LightweightSubwordEmbedder()
+            else:
+                from fastembed import TextEmbedding
 
-            self._embedder = TextEmbedding(model_name=settings.kb_embedding_model)
+                self._embedder = TextEmbedding(model_name=settings.kb_embedding_model, threads=1)
         return self._embedder
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:

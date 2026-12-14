@@ -12,6 +12,8 @@ services:
         sync: false
       - key: KB_API_KEY
         generateValue: true
+      - key: KB_LIGHTWEIGHT_EMBEDDINGS
+        value: "true"
 
   - type: web
     name: ai-tech-consultant-scope

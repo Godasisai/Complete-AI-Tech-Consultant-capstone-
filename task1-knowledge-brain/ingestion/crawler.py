@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import gc
 import json
+import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -121,7 +123,9 @@ async def run_ingestion(
         queue = queue[:max_pages]
 
     new_set = {e.url for e in diff.new_entries}
-    sem = asyncio.Semaphore(max(1, settings.kb_max_concurrency))
+    concurrency = 1 if os.environ.get("RENDER") else max(1, settings.kb_max_concurrency)
+    sem = asyncio.Semaphore(concurrency)
+    max_imgs = 2 if os.environ.get("RENDER") else 5
 
     added_count = 0
     updated_count = 0
@@ -192,9 +196,9 @@ async def run_ingestion(
                             article_id = int(cur.lastrowid)
                             is_new = url in new_set
 
-                    # Download and analyze up to 5 screenshots per article
+                    # Download and analyze screenshots (capped to keep free-tier RAM under 512MB)
                     image_records: list[dict] = []
-                    for img in parsed.images[:5]:
+                    for img in parsed.images[:max_imgs]:
                         local_path_str = ""
                         vision_desc = ""
                         uncertainty = ""
@@ -255,7 +259,8 @@ async def run_ingestion(
                         markdown_body=parsed.markdown_body,
                         images=image_records,
                     )
-                    vector_store.index_article_chunks(article_id, chunks)
+                    await asyncio.to_thread(vector_store.index_article_chunks, article_id, chunks)
+                    gc.collect()
 
                     with get_conn(target_db) as conn:
                         conn.execute(

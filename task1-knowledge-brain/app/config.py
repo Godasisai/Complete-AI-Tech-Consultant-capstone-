@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     kb_max_concurrency: int = 2
     kb_daily_sync_hour: int = 2
     kb_embedding_model: str = "BAAI/bge-small-en-v1.5"
+    kb_lightweight_embeddings: bool = False
     kb_api_key: str = "dev-local-key"
     kb_require_auth: bool = False
 
