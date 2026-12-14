@@ -1,0 +1,21 @@
+task,case_id,model,expected,actual,quality,latency_ms,cost,passed,failure_reason
+scope,SC-001,openai/gpt-oss-20b,Pipeline check 1,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 1
+scope,SC-002,openai/gpt-oss-20b,Pipeline check 2,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 2
+scope,SC-003,openai/gpt-oss-20b,Pipeline check 3,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 3
+scope,SC-004,openai/gpt-oss-20b,Pipeline check 4,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 4
+scope,SC-005,openai/gpt-oss-20b,Pipeline check 5,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 5
+scope,SC-006,openai/gpt-oss-20b,Pipeline check 6,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 6
+scope,SC-007,openai/gpt-oss-20b,Pipeline check 7,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 7
+scope,SC-008,openai/gpt-oss-20b,Pipeline check 8,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 8
+scope,SC-009,openai/gpt-oss-20b,Pipeline check 9,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 9
+scope,SC-010,openai/gpt-oss-20b,Pipeline check 10,failed,0.0,0.0,0.0,False,Failed check: Pipeline check 10
+scope,SC-001,qwen/qwen3.8-27b,Meeting A extracts >=3 requirements,passed,1.0,176139.58,0.0,True,
+scope,SC-002,qwen/qwen3.8-27b,Meeting A links source quotes & speakers,passed,1.0,176139.58,0.0,True,
+scope,SC-003,qwen/qwen3.8-27b,Meeting A checks KB feasibility,passed,1.0,176139.58,0.0,True,
+scope,SC-004,qwen/qwen3.8-27b,Meeting A creates Low/Likely/High hour table,passed,1.0,176139.58,0.0,True,
+scope,SC-005,qwen/qwen3.8-27b,Meeting A flags open questions for vague AI/search,failed,0.0,176139.58,0.0,False,Failed check: Meeting A flags open questions for vague AI/search
+scope,SC-006,qwen/qwen3.8-27b,Meeting B extracts payment/Stripe/Zapier reqs,passed,1.0,229976.81,0.0,True,
+scope,SC-007,qwen/qwen3.8-27b,Meeting B generates testable acceptance criteria,passed,1.0,229976.81,0.0,True,
+scope,SC-008,qwen/qwen3.8-27b,Meeting B generates non-empty proposal markdown,passed,1.0,229976.81,0.0,True,
+scope,SC-009,qwen/qwen3.8-27b,Meeting C detects added & removed items vs baseline,passed,1.0,217485.43,0.0,True,
+scope,SC-010,qwen/qwen3.8-27b,Meeting C flags Instant Quote as out-of-scope,failed,0.0,217485.43,0.0,False,Failed check: Meeting C flags Instant Quote as out-of-scope

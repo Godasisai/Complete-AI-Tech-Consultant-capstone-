@@ -1,0 +1,12 @@
+[
+  {"case_id": "SC-001", "project_id": 1, "transcript_id": 1, "expected_keywords": ["search", "filter"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-002", "project_id": 1, "transcript_id": 1, "expected_keywords": ["mobile"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-003", "project_id": 1, "transcript_id": 1, "expected_keywords": ["social", "footer"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-004", "project_id": 1, "transcript_id": 1, "expected_keywords": ["csv", "export"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-005", "project_id": 2, "transcript_id": 3, "expected_keywords": ["stripe", "checkout"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-006", "project_id": 2, "transcript_id": 3, "expected_keywords": ["sms", "notification"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-007", "project_id": 2, "transcript_id": 3, "expected_keywords": ["pdf", "invoice"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-008", "project_id": 2, "transcript_id": 3, "expected_keywords": ["zapier", "webhook"], "check_kb_feasibility": true, "is_followup": false},
+  {"case_id": "SC-009", "project_id": 1, "transcript_id": 2, "expected_keywords": ["instant quote"], "check_kb_feasibility": true, "is_followup": true},
+  {"case_id": "SC-010", "project_id": 1, "transcript_id": 2, "expected_keywords": ["november 5"], "check_kb_feasibility": true, "is_followup": true}
+]
