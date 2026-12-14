@@ -1,0 +1,36 @@
+# Environments & Secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Local Databases & Crawled Artifacts
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+task1-knowledge-brain/data/
+task2-inbox-agent/data/
+task3-meeting-to-scope/data/
+chroma_db/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
