@@ -25,10 +25,7 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: TASK1_URL
-        fromService:
-          type: web
-          name: ai-tech-consultant-kb
-          property: host
+        value: https://ai-tech-consultant-kb-tdbw.onrender.com
       - key: KB_API_KEY
         fromService:
           type: web
@@ -47,15 +44,9 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: TASK1_URL
-        fromService:
-          type: web
-          name: ai-tech-consultant-kb
-          property: host
+        value: https://ai-tech-consultant-kb-tdbw.onrender.com
       - key: TASK3_URL
-        fromService:
-          type: web
-          name: ai-tech-consultant-scope
-          property: host
+        value: https://ai-tech-consultant-scope-flgk.onrender.com
       - key: KB_API_KEY
         fromService:
           type: web
